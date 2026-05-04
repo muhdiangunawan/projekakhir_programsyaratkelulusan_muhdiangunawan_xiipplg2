@@ -1,0 +1,703 @@
+/* Komponen konten tambahan di atas Argon Dashboard (Bootstrap 5) */
+
+/* Teks form/kartu — cegah teks “hilang” (putih di putih / konflik Argon .card) */
+main.main-content .app-content-card,
+main.main-content .app-content-card .card-body {
+  color: #32325d;
+  background-color: #fff;
+}
+
+main.main-content .app-content-card .field label,
+main.main-content .app-content-card label.form-label {
+  color: #525f7f !important;
+}
+
+main.main-content .app-content-card .control,
+main.main-content .app-content-card input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+main.main-content .app-content-card select,
+main.main-content .app-content-card textarea {
+  color: #32325d !important;
+  background-color: #fff !important;
+  -webkit-text-fill-color: #32325d;
+}
+
+main.main-content .app-content-card input::placeholder,
+main.main-content .app-content-card textarea::placeholder {
+  color: #8898aa !important;
+  opacity: 1;
+}
+
+main.main-content .app-content-card option {
+  color: #32325d;
+  background-color: #fff;
+}
+
+/* Aksi tabel: satu baris, tidak turun bertumpuk */
+.table-actions-row {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.table-actions-row.justify-content-end {
+  justify-content: flex-end;
+}
+
+.table-actions-row form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.table-actions-row .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.72rem;
+}
+
+.table-instalasi tbody td {
+  vertical-align: middle !important;
+}
+
+/* Judul kolom tetap di atas; hanya baris data yang ikut scroll */
+.table-responsive.table-sticky-header {
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive.table-sticky-header .table {
+  margin-bottom: 0;
+}
+
+.table-responsive.table-sticky-header thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 0 #dee2e6;
+  background-clip: padding-box;
+}
+
+:root {
+  /* Tema selaras login: maroon/hitam + aksen merah */
+  --app-brand: #dc2626;
+  --app-brand-dark: #b91c1c;
+  --app-brand-light: #ef4444;
+  --app-brand-rgb: 220, 38, 38;
+  --app-shell-gradient: linear-gradient(95deg, #4a1218 0%, #261418 40%, #0e0e10 100%);
+  --app-brand-gradient: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
+  --app-brand-gradient-flat: linear-gradient(87deg, #c81e1e 0, #e11d48 100%);
+  --bs-primary: #dc2626;
+  --bs-primary-rgb: 220, 38, 38;
+  --app-muted: #8392ab;
+  --app-border: #e9ecef;
+  --app-card-shadow: 0 4px 6px rgba(50, 50, 93, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  /* untuk style inline di blade lama */
+  --muted: #8898aa;
+  --text: #32325d;
+  --border: #e9ecef;
+  --card: #fff;
+}
+
+/* Kartu konten custom (selaras bayangan Argon) */
+.card.pad {
+  padding: 1.25rem;
+}
+
+.card.app-elevated {
+  box-shadow: var(--app-card-shadow);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stat mini (opsional, halaman yang masih memakai .stat) */
+.stat {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  box-shadow: var(--app-card-shadow);
+  position: relative;
+  overflow: hidden;
+  min-height: 5.25rem;
+}
+
+.stat::after {
+  content: "";
+  position: absolute;
+  right: -1.25rem;
+  top: -1.25rem;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stat .label {
+  font-size: 0.75rem;
+  opacity: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.stat .value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+}
+
+.stat-icon {
+  position: absolute;
+  right: 0.875rem;
+  bottom: 0.875rem;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.5rem;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.stat-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.stat.blue {
+  background: linear-gradient(135deg, #3d0f14 0%, #b91c1c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat.orange {
+  background: linear-gradient(135deg, #fb6340 0%, #fbb140 100%);
+}
+
+.stat.red {
+  background: linear-gradient(135deg, #f5365c 0%, #f56036 100%);
+}
+
+/* Tabel: pakai kelas Bootstrap/Argon pada elemen <table> */
+
+/* Tombol legacy .btn / .btn.primary */
+.btn.primary,
+a.btn.primary {
+  background: var(--app-brand-gradient-flat);
+  color: #fff !important;
+  border-color: transparent;
+}
+
+.btn.primary:hover,
+a.btn.primary:hover {
+  filter: brightness(1.03);
+  color: #fff !important;
+}
+
+/* Hanya untuk tombol custom (.btn + .primary), bukan Bootstrap (.btn-primary, .btn-sm, …) */
+a.btn:not([class*="btn-"]),
+button.btn:not([class*="btn-"]) {
+  border: 1px solid var(--app-border);
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+a.btn:not([class*="btn-"]):hover,
+button.btn:not([class*="btn-"]):hover {
+  box-shadow: 0 4px 12px rgba(50, 50, 93, 0.1);
+}
+
+a.btn:not([class*="btn-"]):active,
+button.btn:not([class*="btn-"]):active {
+  transform: translateY(1px);
+}
+
+/* Form legacy */
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.75rem;
+  color: #525f7f;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.control {
+  width: 100%;
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  outline: none;
+  background: #fff;
+}
+
+.control:focus {
+  border-color: var(--app-brand);
+  box-shadow: 0 0 0 3px rgba(var(--app-brand-rgb), 0.2);
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.small-link {
+  font-size: 0.75rem;
+  color: var(--app-brand-dark);
+  font-weight: 700;
+}
+
+/* Toolbar filter + aksi — satu garis vertikal dengan kotak pencarian (2.5rem) */
+.page-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  min-height: 2.5rem;
+}
+
+.page-toolbar__lead {
+  flex: 1 1 auto;
+  min-width: min(100%, 12rem);
+  max-width: 42rem;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  min-height: 2.5rem;
+}
+
+.page-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  margin-left: auto;
+  min-height: 2.5rem;
+}
+
+.page-toolbar__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  gap: 0.5rem;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.5rem;
+}
+
+/* Blok pencarian Data Teknisi: ikon + input + Cari dalam satu kotak */
+.page-toolbar__search {
+  flex: 1 1 12.5rem;
+  max-width: 26.25rem;
+  min-width: min(100%, 11rem);
+  display: flex;
+  align-items: center;
+  align-self: center;
+  min-height: 2.5rem;
+}
+
+.page-toolbar__search .search {
+  width: 100%;
+}
+
+/* Reset di luar kotak pencarian — sama tinggi dengan baris toolbar */
+.page-toolbar__form > .btn.page-toolbar__reset {
+  flex: 0 0 auto;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-left: 0.875rem !important;
+  padding-right: 0.875rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box;
+  line-height: 1.2 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+  align-self: center;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.page-toolbar__form > .btn.page-toolbar__reset:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.page-toolbar__cta {
+  flex-shrink: 0;
+  align-self: center;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box;
+  line-height: 1.2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.page-toolbar__actions .btn {
+  align-self: center;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-left: 0.875rem !important;
+  padding-right: 0.875rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box;
+  line-height: 1.2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Cegah tombol toolbar “naik” karena line-height / transform global */
+.page-toolbar .btn.primary:hover,
+.page-toolbar .btn:hover {
+  transform: none !important;
+}
+
+/* Kotak pencarian (ikon + input + tombol dalam satu baris) — tombol Cari sejajar & simetris */
+.search {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+  height: 2.5rem;
+  box-sizing: border-box;
+  padding: 0 0.375rem 0 0.625rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(50, 50, 93, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.search svg {
+  flex-shrink: 0;
+  opacity: 0.9;
+  align-self: center;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-self: center;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  padding: 0;
+  margin: 0;
+  height: auto;
+}
+
+.search .btn {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 !important;
+  height: 2.125rem !important;
+  min-height: 2.125rem !important;
+  max-height: 2.125rem !important;
+  padding: 0 0.75rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.375rem !important;
+  line-height: 1.25 !important;
+  box-sizing: border-box;
+  box-shadow: none !important;
+}
+
+.search .btn:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Tombol Cari di dalam .search harus menang atas aturan .btn global di form teknisi */
+.page-toolbar__form .search .btn {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 !important;
+  height: 2.125rem !important;
+  min-height: 2.125rem !important;
+  max-height: 2.125rem !important;
+  padding: 0 0.75rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.375rem !important;
+  line-height: 1.25 !important;
+  box-sizing: border-box;
+  box-shadow: none !important;
+}
+
+.page-toolbar__form .search .btn:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+@media (max-width: 575.98px) {
+  .page-toolbar__actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .page-toolbar__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .page-toolbar__search {
+    min-width: 100%;
+    max-width: none;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  padding: 0.35rem 0.625rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--app-border);
+  background: #fff;
+  color: #525f7f;
+}
+
+.badge.ok {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.badge.wait {
+  background: #ffedd5;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+/* Upload */
+.dropzone {
+  border: 2px dashed #dee2e6;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  background: #f8f9fa;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.thumb {
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--app-card-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.thumb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(50, 50, 93, 0.12);
+}
+
+.thumb img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb .meta {
+  padding: 0.625rem;
+  font-size: 0.75rem;
+  color: #525f7f;
+}
+
+/* Pagination Laravel default — sedikit rapikan di dalam kartu */
+.pagination {
+  margin-bottom: 0;
+}
+
+/* Header sidebar: jarak dari tepi atas agar brand tidak menempel */
+#sidenav-main .sidenav-header {
+  padding-top: 1.25rem;
+  padding-bottom: 0.35rem;
+  padding-left: 0.5rem;
+}
+
+/* Brand WiFi sidebar — ikon terpusat di lingkaran gradien Argon */
+.sidenav-brand-wifi {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  background: var(--app-brand-gradient-flat);
+  box-shadow: 0 4px 12px rgba(var(--app-brand-rgb), 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidenav-brand-text {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.sidenav-brand-wifi svg {
+  display: block;
+}
+
+.sidenav-brand-text {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #32325d;
+  line-height: 1.25;
+}
+
+/* FIX: Ensure all button text is always visible */
+main.main-content .btn,
+main.main-content button.btn,
+main.main-content a.btn,
+.app-content-card .btn,
+.card .btn,
+.btn {
+  color: #32325d !important;
+  -webkit-text-fill-color: #32325d !important;
+  text-shadow: none !important;
+  background-color: inherit !important;
+}
+
+main.main-content .btn.primary,
+main.main-content button.btn.primary,
+main.main-content a.btn.primary,
+.app-content-card .btn.primary {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.1) !important;
+}
+
+.btn {
+  overflow: visible !important;
+  white-space: nowrap !important;
+  min-height: 36px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Argon / Bootstrap — selaras tema merah + strip atas maroon/hitam */
+.min-height-300.bg-primary {
+  background: var(--app-shell-gradient) !important;
+}
+
+.bg-gradient-primary,
+.icon-shape.bg-gradient-primary {
+  background-image: linear-gradient(310deg, #b91c1c, #dc2626) !important;
+}
+
+.shadow-primary {
+  box-shadow: 0 0.25rem 1rem rgba(var(--app-brand-rgb), 0.35) !important;
+}
+
+main.main-content .text-primary,
+.sidenav .text-primary {
+  color: var(--app-brand) !important;
+}
+
+.btn-primary,
+main.main-content .btn-primary {
+  background-color: var(--app-brand) !important;
+  border-color: var(--app-brand) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+main.main-content .btn-primary:hover {
+  background-color: var(--app-brand-dark) !important;
+  border-color: var(--app-brand-dark) !important;
+  color: #fff !important;
+}
+
+.btn.bg-gradient-primary {
+  background-image: linear-gradient(310deg, #b91c1c, #dc2626) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
